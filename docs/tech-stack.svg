@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="900" viewBox="0 0 920 900" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .title { font-size: 26px; font-weight: 700; fill: #0f172a; }
+      .sub   { font-size: 13px; fill: #5a6472; }
+      .col   { font-size: 13px; font-weight: 700; letter-spacing: .12em; fill: #0f766e; text-transform: uppercase; }
+      .l1    { font-size: 14px; font-weight: 700; }
+      .l2    { font-size: 11.5px; }
+      .badge { font-size: 12px; font-weight: 700; fill: #0f766e; }
+      .foot  { font-size: 12px; fill: #5a6472; }
+      .edge  { stroke: #64748b; stroke-width: 1.6; }
+    </style>
+  </defs>
+
+  <rect width="920" height="900" fill="#ffffff"/>
+
+  <!-- header -->
+  <text x="40" y="46" class="title">rag-local &#8212; technology flow</text>
+  <text x="40" y="68" class="sub">100% local &#183; nothing leaves your machine &#183; every adapter sits behind a swappable port</text>
+
+  <!-- column headers -->
+  <text x="260" y="108" class="col" text-anchor="middle">Ingestion pipeline (write)</text>
+  <text x="680" y="108" class="col" text-anchor="middle">Query pipeline (read)</text>
+
+  <!-- ================= LEFT: INGESTION ================= -->
+  <!-- edges -->
+  <g class="edge" fill="none">
+    <line x1="260" y1="188" x2="260" y2="130" marker-end="url(#arrow)"/>
+    <line x1="260" y1="296" x2="260" y2="238" marker-end="url(#arrow)"/>
+    <line x1="260" y1="404" x2="260" y2="346" marker-end="url(#arrow)"/>
+    <line x1="260" y1="512" x2="260" y2="454" marker-end="url(#arrow)"/>
+    <line x1="260" y1="620" x2="260" y2="562" marker-end="url(#arrow)"/>
+    <line x1="260" y1="728" x2="260" y2="670" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- boxes: y tops at 126,234,342,450,558,666,774 ; h=52 ; cx=260 (110..410) -->
+  <g>
+    <rect x="110" y="126" width="300" height="52" rx="9" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="260" y="147" class="l1" fill="#1e3a8a" text-anchor="middle">User uploads a document</text>
+    <text x="260" y="165" class="l2" fill="#1e3a8a" text-anchor="middle">PDF &#183; DOCX &#183; TXT &#183; MD</text>
+
+    <rect x="110" y="234" width="300" height="52" rx="9" fill="#e2e8f0" stroke="#475569"/>
+    <text x="260" y="255" class="l1" fill="#1e293b" text-anchor="middle">FastAPI</text>
+    <text x="260" y="273" class="l2" fill="#1e293b" text-anchor="middle">validate &#183; sanitize &#183; store</text>
+
+    <rect x="110" y="342" width="300" height="52" rx="9" fill="#e2e8f0" stroke="#475569"/>
+    <text x="260" y="363" class="l1" fill="#1e293b" text-anchor="middle">PyMuPDF &#183; python-docx</text>
+    <text x="260" y="381" class="l2" fill="#1e293b" text-anchor="middle">extract text</text>
+
+    <rect x="110" y="450" width="300" height="52" rx="9" fill="#e2e8f0" stroke="#475569"/>
+    <text x="260" y="471" class="l1" fill="#1e293b" text-anchor="middle">Tesseract / PaddleOCR</text>
+    <text x="260" y="489" class="l2" fill="#1e293b" text-anchor="middle">auto OCR for scanned pages</text>
+
+    <rect x="110" y="558" width="300" height="52" rx="9" fill="#e2e8f0" stroke="#475569"/>
+    <text x="260" y="579" class="l1" fill="#1e293b" text-anchor="middle">Normalizer + custom splitter</text>
+    <text x="260" y="597" class="l2" fill="#1e293b" text-anchor="middle">RecursiveCharacterTextSplitter (no LangChain)</text>
+
+    <rect x="110" y="666" width="300" height="52" rx="9" fill="#ccfbf1" stroke="#0d9488"/>
+    <text x="260" y="687" class="l1" fill="#134e4a" text-anchor="middle">SentenceTransformers</text>
+    <text x="260" y="705" class="l2" fill="#134e4a" text-anchor="middle">bge-base-en-v1.5 &#183; embed chunks</text>
+
+    <rect x="110" y="774" width="300" height="52" rx="9" fill="#fef3c7" stroke="#d97706"/>
+    <text x="260" y="795" class="l1" fill="#78350f" text-anchor="middle">ChromaDB</text>
+    <text x="260" y="813" class="l2" fill="#78350f" text-anchor="middle">vectors + metadata  (+ SQLite doc records)</text>
+  </g>
+
+  <!-- ================= RIGHT: QUERY ================= -->
+  <g class="edge" fill="none">
+    <line x1="680" y1="188" x2="680" y2="130" marker-end="url(#arrow)"/>
+    <line x1="680" y1="296" x2="680" y2="238" marker-end="url(#arrow)"/>
+    <line x1="680" y1="404" x2="680" y2="346" marker-end="url(#arrow)"/>
+    <line x1="680" y1="512" x2="680" y2="454" marker-end="url(#arrow)"/>
+    <line x1="680" y1="620" x2="680" y2="562" marker-end="url(#arrow)"/>
+    <line x1="680" y1="728" x2="680" y2="670" marker-end="url(#arrow)"/>
+  </g>
+
+  <g>
+    <rect x="530" y="126" width="300" height="52" rx="9" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="680" y="157" class="l1" fill="#1e3a8a" text-anchor="middle">User asks a question</text>
+
+    <rect x="530" y="234" width="300" height="52" rx="9" fill="#ccfbf1" stroke="#0d9488"/>
+    <text x="680" y="255" class="l1" fill="#134e4a" text-anchor="middle">SentenceTransformers</text>
+    <text x="680" y="273" class="l2" fill="#134e4a" text-anchor="middle">embed the question</text>
+
+    <rect x="530" y="342" width="300" height="52" rx="9" fill="#fef3c7" stroke="#d97706"/>
+    <text x="680" y="363" class="l1" fill="#78350f" text-anchor="middle">ChromaDB</text>
+    <text x="680" y="381" class="l2" fill="#78350f" text-anchor="middle">similarity search (top-k)</text>
+
+    <rect x="530" y="450" width="300" height="52" rx="9" fill="#ccfbf1" stroke="#0d9488"/>
+    <text x="680" y="471" class="l1" fill="#134e4a" text-anchor="middle">bge-reranker-base</text>
+    <text x="680" y="489" class="l2" fill="#134e4a" text-anchor="middle">cross-encoder rerank</text>
+
+    <rect x="530" y="558" width="300" height="52" rx="9" fill="#e2e8f0" stroke="#475569"/>
+    <text x="680" y="579" class="l1" fill="#1e293b" text-anchor="middle">Prompt builder</text>
+    <text x="680" y="597" class="l2" fill="#1e293b" text-anchor="middle">system + context + history + question</text>
+
+    <rect x="530" y="666" width="300" height="52" rx="9" fill="#99f6e4" stroke="#0f766e" stroke-width="2"/>
+    <text x="680" y="687" class="l1" fill="#134e4a" text-anchor="middle">Ollama</text>
+    <text x="680" y="705" class="l2" fill="#134e4a" text-anchor="middle">llama3.1 &#183; generate</text>
+
+    <rect x="530" y="774" width="300" height="52" rx="9" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="680" y="795" class="l1" fill="#1e3a8a" text-anchor="middle">Next.js UI</text>
+    <text x="680" y="813" class="l2" fill="#1e3a8a" text-anchor="middle">SSE token stream + citations</text>
+  </g>
+
+  <!-- shared-store link: left ChromaDB (write) feeds right ChromaDB (read) -->
+  <path d="M 410 800 C 470 800, 470 368, 530 368" class="edge" fill="none" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  <text x="470" y="835" class="badge" text-anchor="middle">same local index</text>
+
+  <!-- legend -->
+  <g transform="translate(40,860)">
+    <rect x="0" y="-11" width="13" height="13" rx="3" fill="#dbeafe" stroke="#2563eb"/><text x="19" y="0" class="foot">UI</text>
+    <rect x="70" y="-11" width="13" height="13" rx="3" fill="#e2e8f0" stroke="#475569"/><text x="89" y="0" class="foot">Backend service</text>
+    <rect x="215" y="-11" width="13" height="13" rx="3" fill="#ccfbf1" stroke="#0d9488"/><text x="234" y="0" class="foot">Local ML model</text>
+    <rect x="360" y="-11" width="13" height="13" rx="3" fill="#fef3c7" stroke="#d97706"/><text x="379" y="0" class="foot">Storage</text>
+    <rect x="445" y="-11" width="13" height="13" rx="3" fill="#99f6e4" stroke="#0f766e"/><text x="464" y="0" class="foot">Local LLM</text>
+  </g>
+</svg>
