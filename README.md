@@ -61,5 +61,4 @@ make lint                   # ruff + mypy + eslint + tsc
 
 ## License
 
-Built during an internship at C-DAC Hyderabad. Licensing is not yet
-settled — please ask before reusing.
+MIT
