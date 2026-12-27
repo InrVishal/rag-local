@@ -91,6 +91,8 @@ class ChromaVectorStore(VectorStore):
             raise VectorStoreError(
                 "Failed to write vectors to ChromaDB.", details={"reason": str(exc)}
             ) from exc
+        finally:
+            self._touch()
 
     def delete_document(self, document_id: str) -> int:
         collection = self._get_collection()
@@ -106,6 +108,8 @@ class ChromaVectorStore(VectorStore):
                 "Failed to delete document vectors.",
                 details={"document_id": document_id, "reason": str(exc)},
             ) from exc
+        finally:
+            self._touch()
 
     def reset(self) -> None:
         self._get_collection()  # ensure the client is initialized
@@ -119,6 +123,8 @@ class ChromaVectorStore(VectorStore):
             raise VectorStoreError(
                 "Failed to reset collection.", details={"reason": str(exc)}
             ) from exc
+        finally:
+            self._touch()
 
     # -- reads --------------------------------------------------------------------
 

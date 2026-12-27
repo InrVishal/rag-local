@@ -114,7 +114,7 @@ class HybridRetriever(Retriever):
     sparse candidate pool from an in-memory BM25 index over the whole corpus; fuse the two
     rankings via RRF; rerank the fused pool; return ``top_k``.
 
-    The BM25 index is built lazily and rebuilt whenever the corpus size changes, so newly
+    The BM25 index is built lazily and rebuilt whenever the store changes, so newly
     ingested (or deleted) documents are reflected without any wiring into ingestion. If the
     store cannot enumerate its contents, the retriever degrades to dense-only.
     """
@@ -138,33 +138,33 @@ class HybridRetriever(Retriever):
         self._min_score = min_score
         self._rrf_k = rrf_k
         self._keyword: KeywordIndex | None = None
-        self._indexed_count = -1
+        self._indexed_state: tuple[int, int] | None = None
         self._index_lock = threading.Lock()
 
     def _keyword_index(self) -> KeywordIndex | None:
-        """Return the BM25 index, (re)building it if the corpus size changed."""
+        """Return the BM25 index, (re)building it if the store changed."""
         try:
-            current = self._store.count()
+            current = (self._store.count(), getattr(self._store, "version", 0))
         except Exception as exc:  # counting failed → skip sparse side this call
             log.warning("hybrid.count_failed", error=str(exc))
             return self._keyword
-        if self._keyword is not None and self._indexed_count == current:
+        if self._keyword is not None and self._indexed_state == current:
             return self._keyword
         with self._index_lock:
-            if self._keyword is not None and self._indexed_count == current:
+            if self._keyword is not None and self._indexed_state == current:
                 return self._keyword
             try:
                 records = self._store.all_records()
             except NotImplementedError:
                 log.info("hybrid.sparse_unsupported")
-                self._indexed_count = current
+                self._indexed_state = current
                 self._keyword = None
                 return None
             except Exception as exc:
                 log.warning("hybrid.index_build_failed", error=str(exc))
                 return self._keyword
             self._keyword = KeywordIndex(records)
-            self._indexed_count = current
+            self._indexed_state = current
             return self._keyword
 
     def retrieve(

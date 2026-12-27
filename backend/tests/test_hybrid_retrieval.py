@@ -146,3 +146,20 @@ def test_hybrid_matches_vector_retriever_interface(populated) -> None:
     hybrid = HybridRetriever(embedder, store, default_top_k=2, default_fetch_k=10)
     vector = VectorRetriever(embedder, store, default_top_k=2, default_fetch_k=10)
     assert type(hybrid.retrieve("cats")) is type(vector.retrieve("cats"))
+
+
+def test_deleted_document_is_forgotten_when_replaced_by_one_of_equal_size(populated) -> None:
+    """Same chunk count, different content: the keyword index must still be rebuilt."""
+    store, embedder = populated
+    retriever = HybridRetriever(embedder, store, default_top_k=5, default_fetch_k=10)
+    retriever.retrieve("solar system")  # builds index at count=3
+
+    text = "volcanoes erupt molten lava"
+    store.delete_document("b")
+    store.add([_chunk("c", 0, text)], embedder.embed_documents([text]))
+    assert store.count() == 3
+
+    assert all(r.metadata.document_id != "b" for r in retriever.retrieve("solar system").results)
+    index = retriever._keyword_index()
+    assert index is not None
+    assert [r.metadata.document_id for r in index.search("volcanoes", top_k=5)] == ["c"]

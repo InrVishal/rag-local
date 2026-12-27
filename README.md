@@ -2,6 +2,10 @@
 
 A fully local Retrieval-Augmented Generation app. Upload documents, index them into a local vector database, and chat with a locally hosted LLM — with inline citations, token streaming, and live indexing progress. **Nothing leaves your machine.**
 
+![Uploading a document, asking a question, and opening the sources behind the answer](docs/demo.gif)
+
+*A real, unedited run on a laptop with an RTX 4060, using Llama 3.1 8B and this repo's own [architecture document](docs/ARCHITECTURE.md). The network was needed only once, to download the models.*
+
 > Built during my software development internship at C-DAC Hyderabad.
 
 ## Why it exists
@@ -55,7 +59,7 @@ Every external dependency sits behind a port, so swapping Chroma for Qdrant or O
 ## Tests
 
 ```bash
-cd backend && pytest        # 124 tests: real Chroma, mocked Ollama, fake embedder
+cd backend && pytest        # 125 tests: real Chroma, mocked Ollama, fake embedder
 make lint                   # ruff + mypy + eslint + tsc
 ```
 

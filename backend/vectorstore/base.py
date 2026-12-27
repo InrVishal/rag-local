@@ -20,6 +20,20 @@ MetadataFilter = dict[str, object]
 class VectorStore(ABC):
     """Abstract vector database."""
 
+    _version: int = 0
+
+    @property
+    def version(self) -> int:
+        """Changes after every write, so derived indexes can tell when they are stale.
+
+        A count is not enough: deleting a document and adding one of equal size leaves it
+        unchanged. Adapters must call :meth:`_touch` whenever they write.
+        """
+        return self._version
+
+    def _touch(self) -> None:
+        self._version += 1
+
     @abstractmethod
     def add(self, chunks: list[Chunk], embeddings: list[Vector]) -> None:
         """Upsert chunks and their embeddings. ``chunks[i]`` pairs with ``embeddings[i]``."""

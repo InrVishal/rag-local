@@ -6,7 +6,7 @@ Dense embeddings match on meaning but miss exact tokens: proper nouns ("Bingley"
 than pulling in a library, mirroring the project's hand-rolled text splitter.
 
 The index is built over every stored chunk and consulted per query. It is immutable once
-built; the retriever rebuilds it when the corpus size changes (documents added/removed).
+built; the retriever rebuilds it when the store changes (documents added/removed).
 """
 
 from __future__ import annotations
