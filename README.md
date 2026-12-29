@@ -1,5 +1,7 @@
 # rag-local
 
+[![tests](https://github.com/InrVishal/rag-local/actions/workflows/tests.yml/badge.svg)](https://github.com/InrVishal/rag-local/actions/workflows/tests.yml)
+
 A fully local Retrieval-Augmented Generation app. Upload documents, index them into a local vector database, and chat with a locally hosted LLM — with inline citations, token streaming, and live indexing progress. **Nothing leaves your machine.**
 
 ![Uploading a document, asking a question, and opening the sources behind the answer](docs/demo.gif)
